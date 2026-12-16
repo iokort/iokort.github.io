@@ -84,6 +84,8 @@ def render(rows):
     names = sorted(projects, key=lambda name: (order.get(name, len(order)), name))
     cards = ''.join(card(projects[name]) for name in names)
     template = (SOURCE / 'index.html').read_text(encoding='utf-8')
+    if len(names) == 1:
+        template = template.replace('<h2>Proyectos <span id="count"', '<h2>Proyecto destacado<span hidden id="count"')
     return template.replace('__COUNT__', str(len(names))).replace('__CARDS__', cards)
 
 

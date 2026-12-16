@@ -47,7 +47,7 @@ function search() {
   render();
 }
 
-document.querySelector('.search').hidden = false;
+document.querySelector('.search').hidden = items.length < 2;
 input.addEventListener('input', search);
 empty.querySelector('button').addEventListener('click', () => {
   input.value = '';

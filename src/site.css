@@ -78,6 +78,13 @@ button:disabled {opacity:.4;cursor:default}
 .missing {justify-items:start}
 .missing h1 {margin:1rem 0}
 .missing p:last-child {color:var(--dim)}
+@media (min-width:760px) and (min-height:550px) {
+  .project:only-child {position:relative;justify-content:center;padding-right:24%;min-height:clamp(185px,25dvh,256px)}
+  .project:only-child h3 {font-size:clamp(1.5rem,2.4vw,2.1rem)}
+  .project:only-child .stack {margin-top:.4rem}
+  .project:only-child .topline {position:absolute;right:3%;top:0;height:100%;gap:2vw}
+  .project:only-child .topline>svg:first-child {width:clamp(72px,8vw,108px);height:auto;padding:clamp(15px,1.65vw,23px);border-radius:24%}
+}
 @media (min-width:1140px) {.grid {--cols:3}}
 @media (max-width:759px) {
   :root {--gap:clamp(20px,3.5dvh,35px)}
