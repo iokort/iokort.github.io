@@ -16,7 +16,7 @@ def repo(name, **fields):
 class CatalogTests(TestCase):
     def test_only_public_original_projects(self):
         rows = [repo('visible'), repo('.github'), repo('plantilla'), repo('iokort.github.io'),
-                repo('otra-org', owner={'login': 'other'}), repo('copia', fork=True),
+                repo('otra-org', owner={'login': 'other'}), repo('copia', fork=True), repo('GestiAula'),
                 repo('pasado', archived=True), repo('modelo', is_template=True),
                 repo('no-disponible', disabled=True), repo('reservado', private=True),
                 repo('interno', visibility='internal'), repo('mal/ruta'), {'name': 'sin-datos'}]
@@ -52,12 +52,12 @@ class CatalogTests(TestCase):
     def test_complete_output(self):
         with TemporaryDirectory() as path:
             folder = Path(path)
-            build.build([repo('gestiaula')], folder)
+            build.build([repo('Follow-Motors')], folder)
             self.assertEqual({p.name for p in folder.iterdir()},
                              {'index.html', '404.html', 'site.css', 'search.js'})
             page = (folder / 'index.html').read_text()
             HTMLParser().feed(page)
             for value in ('__CARDS__', '__COUNT__'):
                 self.assertNotIn(value, page)
-            for value in ('id="query"', 'id="empty"', 'id="count"', 'Gestiaula'):
+            for value in ('id="query"', 'id="empty"', 'id="count"', 'Follow Motors'):
                 self.assertIn(value, page)

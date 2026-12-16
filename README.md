@@ -14,7 +14,7 @@
 
 ## Publicar un proyecto
 
-El catálogo incorpora los repositorios públicos originales y activos de la organización. Utiliza el nombre, la descripción y los temas de GitHub. Las plantillas, los forks, los proyectos archivados y los repositorios de infraestructura quedan fuera de la selección.
+El catálogo incorpora los repositorios públicos originales y activos de la organización. Utiliza el nombre, la descripción y los temas de GitHub. Las plantillas, los forks, los proyectos archivados y los repositorios de infraestructura quedan fuera de la selección. La lista <strong>EXCLUDE</strong> en <a href="build.py">build.py</a> permite omitir proyectos individuales.
 
 Las fichas destacadas permiten personalizar el título, la descripción y las tecnologías en <a href="build.py">build.py</a>. La visibilidad se comprueba antes de aplicar esos textos.
 

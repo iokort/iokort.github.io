@@ -51,10 +51,9 @@ svg {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;st
 input {width:100%;font:inherit;font-size:.95rem;min-width:0;border:none;background:none;color:var(--text);outline:0!important}
 input::placeholder {color:#a5aab7;opacity:1}
 kbd {font:normal .875rem Arial,sans-serif;padding:.12rem .4rem;background:#20232a;border-radius:5px;border:1px solid #3a3d46}
-.grid {display:grid;gap:1.1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid {display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
 .project {--tone:var(--cyan);display:flex;flex-direction:column;gap:1rem;background:linear-gradient(142deg,#1b1e25,#111318 94%);border:1px solid #30333c;border-radius:20px;padding:clamp(1.1rem,2vw,1.55rem);min-height:260px;transition:transform .16s,border-color .16s}
 .project[data-kind="logic"] {--tone:#efacfa}
-.project[data-kind="school"] {--tone:#97ebc2}
 .project:hover,.project:focus-visible {color:var(--text);border-color:var(--tone);transform:translateY(-3px)}
 .topline {color:var(--tone)}
 .topline>svg:first-child {width:46px;height:46px;padding:10px;background:color-mix(in srgb,var(--tone) 10%,transparent);border:1px solid color-mix(in srgb,var(--tone) 20%,transparent);border-radius:14px}

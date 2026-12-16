@@ -10,7 +10,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'src'
-EXCLUDE = {'.github', 'iokort.github.io', 'plantilla'}
+EXCLUDE = {'.github', 'iokort.github.io', 'plantilla', 'gestiaula'}
 FEATURED = {
     'follow-motors': (
         'Follow Motors', 'workshop',
@@ -20,15 +20,10 @@ FEATURED = {
         'Fundamentos de Programación', 'logic',
         'Practica lógica, condicionales y ciclos con 50 ejercicios de C# y validación automática.',
         ('C#', '.NET 10', 'GitHub Actions')),
-    'gestiaula': (
-        'Gestiaula', 'school',
-        'Sigue el registro de un alumno desde el formulario web hasta su consulta y edición en la base de datos.',
-        ('Node.js', 'Express', 'EJS', 'MySQL')),
 }
 ICONS = {
     'workshop': 'M21 6.5a6 6 0 0 1-7.8 7.8l-6.3 6.3a2.5 2.5 0 0 1-3.5-3.5l6.3-6.3A6 6 0 0 1 17.5 3L14 6.5 17.5 10 21 6.5Z',
     'logic': 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
-    'school': 'm2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7',
     'project': 'M3 5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm1 5h16',
 }
 
