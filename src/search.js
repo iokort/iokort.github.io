@@ -14,12 +14,13 @@ const items = Array.from(grid.querySelectorAll('.project'), element => ({
 let matches = items;
 let page = 0;
 let capacity = 1;
+let oneRow = false;
 
-function render() {
+function render(first = page * capacity) {
   const style = getComputedStyle(grid);
   const columns = Number(style.getPropertyValue('--cols')) || 1;
-  const size = columns * (Number(style.getPropertyValue('--rows')) || 1);
-  page = Math.floor(page * capacity / size);
+  const size = oneRow ? columns : columns * (Number(style.getPropertyValue('--rows')) || 1);
+  page = Math.floor(first / size);
   capacity = size;
   const pages = Math.ceil(matches.length / size);
   page = Math.min(page, Math.max(0, pages - 1));
@@ -33,6 +34,10 @@ function render() {
   position.textContent = (page + 1) + ' / ' + pages;
   prev.disabled = page === 0;
   next.disabled = page + 1 >= pages;
+  if (size > columns && document.documentElement.scrollHeight > window.innerHeight) {
+    oneRow = true;
+    render(first);
+  }
 }
 
 function search() {
@@ -51,7 +56,10 @@ empty.querySelector('button').addEventListener('click', () => {
 });
 prev.addEventListener('click', () => { page--; render(); });
 next.addEventListener('click', () => { page++; render(); });
-window.addEventListener('resize', render);
+window.addEventListener('resize', () => {
+  oneRow = false;
+  render();
+});
 document.addEventListener('keydown', event => {
   if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && event.target !== input) {
     event.preventDefault();

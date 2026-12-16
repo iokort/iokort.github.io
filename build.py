@@ -18,7 +18,7 @@ FEATURED = {
         ('ASP.NET Core', 'Angular', 'Ionic', 'MySQL')),
     'fundamentos-de-programacion': (
         'Fundamentos de Programación', 'logic',
-        '50 ejercicios de lógica, condicionales y ciclos con validación automática.',
+        '50 ejercicios de lógica, condicionales y ciclos.',
         ('C#', '.NET 10', 'GitHub Actions')),
 }
 ICONS = {
