@@ -32,6 +32,8 @@ nav {gap:clamp(1rem,3vw,2.35rem);font-size:.95rem;color:var(--dim)}
 .eyebrow {font-weight:700;letter-spacing:.19em;text-transform:uppercase;font-size:.875rem;color:#d6d9e2}
 .eyebrow span {color:#888ea0;padding:0 .6rem}
 h1 {margin:.85rem 0 1rem;font-size:clamp(3rem,6.5vw,5.7rem);line-height:1.05;letter-spacing:-.064em}
+#titulo {white-space:nowrap}
+.wordmark {width:2.93em;height:auto;vertical-align:-.022em;letter-spacing:normal}
 h1 span {background:var(--spectrum);color:transparent;background-clip:text;-webkit-background-clip:text;padding-right:.06em}
 .lead>p:last-child {font-size:clamp(1.06rem,1.65vw,1.27rem);color:var(--dim);max-width:33rem;line-height:1.5;text-wrap:pretty}
 .symbol {position:absolute;right:0;width:37%;height:100%;display:grid;place-items:center;z-index:-1;overflow:hidden}
@@ -96,6 +98,7 @@ footer,footer nav {font-size:.9rem}
   footer {flex-wrap:wrap}
 }
 @media (max-width:380px) {
+  #titulo {font-size:8.6vw}
   nav {gap:.68rem}
   .brand {width:88px}
   .github {border:none;padding:.4rem 0}

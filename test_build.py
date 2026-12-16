@@ -14,6 +14,13 @@ def repo(name, **fields):
 
 
 class CatalogTests(TestCase):
+    def test_official_wordmark_in_heading(self):
+        page = build.render([repo('ejemplo')])
+        heading = page.split('<h1 id="titulo">', 1)[1].split('</h1>', 1)[0]
+        self.assertIn('Código de <img', heading)
+        self.assertIn('src="https://iokort.com/media/img/iokort"', heading)
+        self.assertIn('alt="ioKort"', heading)
+
     def test_only_public_original_projects(self):
         rows = [repo('visible'), repo('.github'), repo('plantilla'), repo('iokort.github.io'),
                 repo('otra-org', owner={'login': 'other'}), repo('copia', fork=True), repo('GestiAula'),
